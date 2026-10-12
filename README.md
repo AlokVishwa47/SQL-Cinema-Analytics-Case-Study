@@ -1,47 +1,51 @@
-🎬 Cinema & Infrastructure Analytics Case Study
+# Cinema & Infrastructure Analytics Case Study
 
-📌 Project Overview
-This project focuses on extracting meaningful insights from relational databases containing movie performance and corporate infrastructure data. The goal was to solve business questions using advanced SQL techniques such as multi-table joins, data filtering, and handling incomplete datasets.
+**Alok Vishwakarma · Founder & Developer, AMV Company**
 
-🛠 Tech Stack & Skills
-* **Language:** SQL
-* **Concepts:** * **Joins:** Inner Join and Left Join (to merge disparate datasets).
-    * **Data Integrity:** Handling `NULL` values and ensuring data accuracy.
-    * **Filtering:** Utilizing `DISTINCT` and `WHERE` clauses for specific data retrieval.
-    * **Sorting:** Applying `ORDER BY`, `LIMIT`, and `OFFSET` for ranked reporting.
+This project focuses on extracting meaningful insights from relational databases containing movie performance and corporate infrastructure data. It explores business questions through SQL joins, data filtering and handling incomplete datasets.
 
-🔍 Key Business Insights
-* **Infrastructure Optimization:** Identified underutilized corporate buildings by performing a `LEFT JOIN` between buildings and employees to locate `NULL` assignments.
-* **Performance Analysis:** Merged movie metadata with box office sales to rank top-performing titles globally.
-* **Data Quality:** Cleaned and filtered results to remove duplicate entries and focus on unique organizational structures.
+**Aspiring Data Analyst committed to turning raw data into strategic business decisions.**
 
-📂 Repository Structure
-* `queries.sql`: Contains the full technical implementation of the analysis.
-* `README.md`: Project documentation and summary of findings.
+Alongside this original analytics focus, my AMV Company portfolio now includes runnable ERP prototypes. These new examples show how orders, inventory, approvals, returns and outstanding balances can connect.
 
-* ### 📂 Excel Data Cleaning Project
-**Objective:** To transform a raw, inconsistent dataset into a standardized format ready for analysis.
-**Techniques Used:**
-* **Data Scrubbing:** Utilized `TRIM()` and `PROPER()` functions to fix formatting errors.
-* **Data Integrity:** Applied 'Remove Duplicates' to eliminate redundant entries.
-* **Standardization:** Used 'Find & Replace' to unify inconsistent categorical data (e.g., standardizing city names).
----
+## Explore the projects
 
-## 🛠️ Advanced SQL Mastery (Creator Level)
-I have transitioned from data retrieval to full-scale **Database Management**. My recent focus has been on handling relational data and ensuring database integrity.
+| Project | What you can inspect | Status |
+| --- | --- | --- |
+| [ERP Operations & Approvals](erp-labs/operations/) | Purchase and sales document chains, stock posting, administrator approval and an audit trail | Runnable local demo; synthetic data |
+| [School & Publisher Settlement Dashboard](erp-labs/settlement-dashboard/) | Return-adjusted receivables/payables, aging and offline HTML/CSV exports | Runnable local demo; synthetic data |
+| [Cinema & Infrastructure SQL](queries.sql) | Movie/box-office joins and building/employee queries | SQL learning case study |
 
-* **Data Manipulation:** Mastered `INSERT`, `UPDATE`, and `DELETE` commands to manage real-time business records.
-* **Relational Mapping:** Currently mastering **JOINS** to connect multiple data entities and extract complex business insights.
-* **Data Cleaning via SQL:** Using conditional filtering to ensure only high-quality data is processed for analysis.
+## Run the ERP demos
 
----
-## 🎬 Project: Cinema Data Intelligence Analysis
-**Objective:** To analyze movie performance and audience engagement by connecting multiple relational datasets.
+Python 3.10 or later is sufficient. These examples use the standard library and do not need paid APIs or package installation.
 
-**Key Analytical Tasks Performed:**
-1. **Performance Tracking:** Used `INNER JOIN` to merge Movie details with Box Office collections to identify the highest ROI films.
-2. **Missing Data Audit:** Applied `LEFT JOIN` and `IS NULL` logic to find movies that haven't been rated or haven't reported revenue.
-3. **Profit Analysis:** Created SQL Expressions to calculate 'Domestic vs International' revenue ratios.
----
-**Author:** Alok Vishwakarma  
-*Aspiring Data Analyst committed to turning raw data into strategic business decisions.*
+```bash
+git clone https://github.com/AlokVishwa47/SQL-Cinema-Analytics-Case-Study.git
+cd SQL-Cinema-Analytics-Case-Study
+python erp-labs/operations/demo.py
+python erp-labs/settlement-dashboard/dashboard.py --output demo-output
+python -m unittest discover -s erp-labs/tests -v
+```
+
+Open `demo-output/index.html` to view the offline report. See [ERP Labs](erp-labs/) for architecture, expected results and boundaries.
+
+## Original SQL case study
+
+`queries.sql` contains four exercises: unique occupied buildings, building records, movie revenue joins, and buildings without assigned employees. `sample_data.sql` supplies a fictional SQLite dataset so the exercises can be reproduced.
+
+```bash
+python -c "import sqlite3,pathlib; c=sqlite3.connect(':memory:'); c.executescript(pathlib.Path('sample_data.sql').read_text()); c.executescript(pathlib.Path('queries.sql').read_text()); print('All SQL exercises executed successfully')"
+```
+
+The small sample is educational; it does not establish measured client outcomes or production scale. Further areas of interest include Excel data cleaning, database management, revenue ratios and missing-data audits. Those interests remain part of the portfolio direction; the implemented examples are listed above.
+
+## Discuss a business system
+
+AMV Company's focus includes custom business software, websites, AI assistants and automation. This repository demonstrates selected workflow concepts; a client implementation needs its own agreed scope and validation.
+
+- [GitHub profile](https://github.com/AlokVishwa47)
+- [AMV Company website — private review, access restricted](https://amv-company.alokvishwa.chatgpt.site)
+- [Email Alok](mailto:Alok47@hotmail.com)
+
+**Developed & Managed by Alok Vishwakarma · AMV Company**

@@ -1,18 +1,16 @@
-1. Finding unique buildings with employees
+-- 1. Unique buildings with employees.
 SELECT DISTINCT building FROM employees;
 
-2. Finding all buildings and their capacity
+-- 2. All buildings and their capacity.
 SELECT * FROM buildings;
 
-3. Joining Movies and BoxOffice to see earnings
+-- 3. Join movies with box-office records.
 SELECT Title, Domestic_sales, International_sales
 FROM Movies
-JOIN Boxoffice
-  ON Movies.Id = Boxoffice.Movie_id;
+JOIN Boxoffice ON Movies.Id = Boxoffice.Movie_id;
 
-4. Left Join to find empty buildings
+-- 4. Buildings without an employee assignment.
 SELECT DISTINCT building_name, role
 FROM buildings
-LEFT JOIN employees
-  ON building_name = building
+LEFT JOIN employees ON building_name = building
 WHERE role IS NULL;

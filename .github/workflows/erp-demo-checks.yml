@@ -1,0 +1,24 @@
+name: ERP demo checks
+on:
+  push:
+    paths: ['erp-labs/**', 'queries.sql', 'sample_data.sql', '.github/workflows/erp-demo-checks.yml']
+  pull_request:
+    paths: ['erp-labs/**', 'queries.sql', 'sample_data.sql', '.github/workflows/erp-demo-checks.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify workflow rules
+        run: python -m unittest discover -s erp-labs/tests -v
+      - name: Run operations demo
+        run: python erp-labs/operations/demo.py
+      - name: Generate offline dashboard
+        run: python erp-labs/settlement-dashboard/dashboard.py --output demo-output
+      - name: Check original SQL exercises
+        run: python -c "import sqlite3,pathlib; c=sqlite3.connect(':memory:'); c.executescript(pathlib.Path('sample_data.sql').read_text()); c.executescript(pathlib.Path('queries.sql').read_text())"
