@@ -24,6 +24,9 @@ The homepage combines English and Hindi introductions with a firm selector. S Ku
 
 ## Engineering demos
 
+**[Download the interactive lab](https://raw.githubusercontent.com/AlokVishwa47/SQL-Cinema-Analytics-Case-Study/main/amv/index.html)** · Save as `index.html` and open in a browser. Change quantities, check invoice totals, match payments, calculate a shift or ask a support question. No installation required.
+
+
 These independent examples use fictional records. Each JavaScript demo includes checks you can run locally. The examples are separate from the live storefront.
 
 | Project | Scenario | Expected behavior |
