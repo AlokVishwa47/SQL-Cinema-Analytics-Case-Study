@@ -1,14 +1,55 @@
-# Cinema & Infrastructure Analytics Case Study
+# Alok Vishwakarma  ·  AMV Company
 
-**Alok Vishwakarma · Founder & Developer, AMV Company**
+**Business software & web development**  /  Gorakhpur, India  /  Available for remote projects
 
-This project focuses on extracting meaningful insights from relational databases containing movie performance and corporate infrastructure data. It explores business questions through SQL joins, data filtering and handling incomplete datasets.
+I build storefronts and tools for the work behind them, from moving stock between outlets to matching payments with orders.
 
-**Aspiring Data Analyst committed to turning raw data into strategic business decisions.**
+[AMV Company](https://amvcomp.com/) · [Live storefront](https://skumarenterprises.in/) · [Explore the code](#engineering-demos) · [Discuss a project](mailto:Alok47@hotmail.com)
 
-Alongside this original analytics focus, my AMV Company portfolio now includes runnable ERP prototypes. These new examples show how orders, inventory, approvals, returns and outstanding balances can connect.
+---
 
-## Explore the projects
+## Featured work  /  S Kumar Enterprises
+
+**Live website**  ·  Education retail and institutional supply  ·  Development and management by AMV Company
+
+A parent shopping for school books and a school sourcing interactive displays arrive with different questions. The storefront gives both visitors a starting point while keeping three businesses distinct.
+
+| Visitor | Path through the site |
+| --- | --- |
+| School administrator | [Explore smart panels](https://skumarenterprises.in/smart-panels-gorakhpur) and contact the showroom for a model-specific quote. |
+| Family or book retailer | [Compare the three firms](https://skumarenterprises.in/#our-firms) and find the right team for school lists, stationery or bulk supply. |
+| Returning customer | [Find an order](https://skumarenterprises.in/my-orders) or [reach the relevant firm](https://skumarenterprises.in/#contact) by phone or WhatsApp. |
+
+The homepage combines English and Hindi introductions with a firm selector. S Kumar Enterprises, Vidyarthi Kendra and Student Point each have their own contact route. The site footer links back to AMV Company.
+
+## Engineering demos
+
+These independent examples use fictional records. Each JavaScript demo includes checks you can run locally. The examples are separate from the live storefront.
+
+| Project | Scenario | Expected behavior |
+| --- | --- | --- |
+| [Multi-store inventory](amv/inventory/demo.cjs) | An outlet has 2 units and receives 10. | Reject a transfer of 13 and suggest ordering 6 based on recent sales. |
+| [Payment reconciliation](amv/payments/demo.cjs) | A simulated gateway sends the same signed event twice. | Match the first event, ignore the duplicate and flag amount mismatches. |
+| [Invoice review](amv/invoice-ocr/demo.cjs) | A scan reads a digit as a letter. | Flag the row and check the invoice total before posting. |
+| [Support assistant](amv/support-chat/demo.cjs) | A customer asks about tracking or a duplicate charge. | Rank FAQ matches by word similarity and defer ambiguous questions to a person. |
+| [Shift attendance](amv/attendance/demo.cjs) | A shift crosses midnight with a 30-minute break. | Report 540 working minutes, including 60 above the configured threshold. |
+
+<details>
+<summary>Run the five examples with Node.js 20+ from the repository root</summary>
+
+```sh
+node amv/inventory/demo.cjs
+node amv/payments/demo.cjs
+node amv/invoice-ocr/demo.cjs
+node amv/support-chat/demo.cjs "track my order"
+node amv/attendance/demo.cjs
+```
+
+The invoice demo defaults to sample text. For image input, install Tesseract with English data and run `node amv/invoice-ocr/demo.cjs invoice.png`. The parser expects rows like `BK-7 2 12.50` followed by `TOTAL 25.00`. Review extracted values manually. The payment example uses an ephemeral signing key and in-memory records.
+
+</details>
+
+## ERP and analytics
 
 | Project | What you can inspect | Status |
 | --- | --- | --- |
@@ -38,14 +79,6 @@ Open `demo-output/index.html` to view the offline report. See [ERP Labs](erp-lab
 python -c "import sqlite3,pathlib; c=sqlite3.connect(':memory:'); c.executescript(pathlib.Path('sample_data.sql').read_text()); c.executescript(pathlib.Path('queries.sql').read_text()); print('All SQL exercises executed successfully')"
 ```
 
-The small sample is educational; it does not establish measured client outcomes or production scale. Further areas of interest include Excel data cleaning, database management, revenue ratios and missing-data audits. Those interests remain part of the portfolio direction; the implemented examples are listed above.
+---
 
-## Discuss a business system
-
-AMV Company's focus includes custom business software, websites, AI assistants and automation. This repository demonstrates selected workflow concepts; a client implementation needs its own agreed scope and validation.
-
-- [GitHub profile](https://github.com/AlokVishwa47)
-- [AMV Company website — private review, access restricted](https://amv-company.alokvishwa.chatgpt.site)
-- [Email Alok](mailto:Alok47@hotmail.com)
-
-**Developed & Managed by Alok Vishwakarma · AMV Company**
+**Have a workflow to improve?** [Contact AMV Company](https://amvcomp.com/) with an example of the current process and the result you need.
