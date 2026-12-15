@@ -1,0 +1,81 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Business workflows · AMV Company</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f1f4ef;color:#122f32;font:16px/1.55 system-ui}header{background:#102e32;color:white;padding:32px 7% 60px}header a{color:#aff2c8;float:right}b,small{letter-spacing:.09em}h1{font:normal clamp(36px,6vw,70px) Georgia;margin:40px 0 10px}main{max-width:1060px;margin:-24px auto;padding:0 16px}article{background:white;border-radius:18px;box-shadow:0 8px 34px #132e3212;overflow:hidden}nav{display:flex;flex-wrap:wrap;border-bottom:1px solid #ddd;padding:10px}button,input,textarea{font:inherit;border:1px solid #bccac7;border-radius:8px;padding:10px 15px;max-width:100%}button{background:#14654e;color:white;cursor:pointer;border:none}nav button{background:white;color:#254542;flex:auto}nav button[aria-pressed=true]{background:#d9f7df;color:#174335}section{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:5%}aside{background:#123c40;color:#c1f8cd;padding:26px;border-radius:12px}output{display:block;font:26px/1.5 Georgia;white-space:pre-line;margin-top:20px;overflow-wrap:anywhere}input,textarea{display:block;width:100%;margin:4px 0 16px}h2{margin:0}footer{padding:24px 0;font-size:14px}a{color:#125a47}@media(max-width:660px){section{grid-template-columns:1fr}nav button{font-size:14px}}</style>
+<header><a href="https://amvcomp.com/">AMV Company ↗</a><b>AMV / LABS</b><h1>Business workflows</h1>Explore five decisions behind a school supply business.</header>
+<main><article><nav aria-label="Select a demo"></nav><section><form><h2></h2><p></p><div></div><button>Run example →</button></form><aside><small>RESULT / SAMPLE DATA</small><output aria-live=polite></output></aside></section></article><footer>Local simulation · No records saved or payments made. &nbsp; <a href="https://skumarenterprises.in/">Visit the live storefront ↗</a></footer></main>
+<script>
+function transfer(stock, from, to, sku, qty) {
+  if (!Number.isSafeInteger(qty) || qty <= 0 || from === to ||
+      !Object.hasOwn(stock, from) || !Object.hasOwn(stock, to) ||
+      !Object.hasOwn(stock[from], sku) || stock[from][sku] < qty)
+    throw Error('Invalid transfer or insufficient stock');
+  const next = (Object.hasOwn(stock[to], sku) ? stock[to][sku] : 0) + qty;
+  if (!Number.isSafeInteger(next)) throw Error('Stock overflow');
+  stock[from][sku] -= qty;
+  stock[to][sku] = next;
+}
+function reorder(onHand, sales, leadDays, buffer) {
+  if (!sales.length || ![onHand,...sales,leadDays,buffer].every(n => Number.isSafeInteger(n) && n >= 0))
+    throw Error('Invalid demand data');
+  const mean = sales.reduce((a,b) => a+b,0)/sales.length;
+  return Math.max(0, Math.ceil(mean*leadDays)+buffer-onHand);
+}
+
+const faq = [
+  ['return returns refund damaged book exchange','Keep the receipt and request a return review.'],
+  ['delivery shipping track shipment order status','Open Orders and select Track shipment.'],
+  ['payment charged twice duplicate debit','Report the transaction reference through secure support. Never share a PIN.']
+];
+function words(s) { return s.toLowerCase().match(/[a-z]+/g) || []; }
+function similarity(a,b) {
+  const x=words(a), y=words(b);
+  const dot=(p,q)=>p.reduce((n,w)=>n+q.filter(t=>t===w).length,0);
+  return dot(x,y)/Math.sqrt(dot(x,x)*dot(y,y)) || 0;
+}
+function reply(question) {
+  const ranked=faq.map(([topic,answer])=>({answer,score:similarity(question,topic)}))
+    .sort((a,b)=>b.score-a.score);
+  return ranked[0].score >= 0.25 && ranked[0].score-ranked[1].score > 0.08
+    ? ranked[0].answer : 'Please contact a support agent.';
+}
+
+function review(text) {
+  const result={items:[],flags:[]};
+  let total=null;
+  for(const line of text.trim().split(/\r?\n/)) {
+    const row=line.trim().replace(/\s+/g,' ');
+    if(!row) continue;
+    const m=row.match(/^([A-Z0-9-]+) (\d+) (\d+\.\d{2})$/);
+    const sum=row.match(/^TOTAL (\d+\.\d{2})$/);
+    if(sum && total===null) total=Number(sum[1].replace('.',''));
+    else if(m && +m[2]>0 && Number.isSafeInteger(+m[2]*Number(m[3].replace('.',''))))
+      result.items.push({sku:m[1],qty:+m[2],unitCents:Number(m[3].replace('.',''))});
+    else result.flags.push('Review row: '+row);
+  }
+  result.cents=result.items.reduce((n,i)=>n+i.qty*i.unitCents,0);
+  if(!result.items.length || !Number.isSafeInteger(result.cents) || total!==result.cents)
+    result.flags.push('Check invoice total and line items');
+  return result;
+}
+
+function shift(start,end,breakMin=0,threshold=480) {
+  const stamp=s=>/T\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(s)?Date.parse(s):NaN;
+  const elapsed=(stamp(end)-stamp(start))/60000;
+  if(!Number.isInteger(elapsed)||elapsed<=0||elapsed>1440||
+     !Number.isInteger(breakMin)||breakMin<0||breakMin>=elapsed||
+     !Number.isInteger(threshold)||threshold<=0) throw Error('Review time record');
+  const worked=elapsed-breakMin;
+  return {worked,regular:Math.min(worked,threshold),extra:Math.max(0,worked-threshold)};
+}
+
+const demos=[
+['Inventory','Restock the north outlet','The warehouse has 50 books. The outlet has 2 and sells about 4 per day. Plan for four days plus two spare copies.',[['Transfer quantity',10]],q=>{let s={hub:{B:50},north:{B:2}};transfer(s,'hub','north','B',+q);return 'Warehouse   '+s.hub.B+'\nOutlet   '+s.north.B+'\nSuggested order   '+reorder(s.north.B,[3,4,5],4,2)}],
+['Invoices','Check extracted text','Edit a quantity or total to expose a mismatch. This step assumes OCR is complete.',[['Sample lines','BK-7 2 12.50\nPEN 3 1.00\nTOTAL 28.00']],t=>{let r=review(t);return 'Calculated   '+(r.cents/100).toFixed(2)+'\n'+(r.flags.join('\n')||'Totals match')}],
+['Payments','Match a payment','Order A1 is due $28.00. Try changing the amount or the order reference.',[['Order','A1'],['Received USD','28.00']],(id,v)=>id.trim()==='A1'&&/^28(\.0{1,2})?$/.test(v.trim())?'Matched · A1\nBalance $0.00':'Review required\nCheck reference and amount'],
+['Attendance','Calculate a night shift','End times earlier than start times fall on the next day. Extra time starts after eight worked hours.',[['Start','21:00'],['End','06:30'],['Break minutes',30]],(a,b,c)=>{if(![a,b].every(x=>/^([01]\d|2[0-3]):[0-5]\d$/.test(x)))throw Error('Use HH:MM');let r=shift('2026-01-10T'+a+'Z','2026-01-'+(b<a?'11':'10')+'T'+b+'Z',+c);return r.worked+' min worked\n'+r.extra+' min extra'}],
+['Support','Route a customer question','Try a delivery query, a duplicate payment or an unfamiliar request.',[['Question','How do I track my order?']],reply]];
+const $=s=>document.querySelector(s),form=$('form');
+function run(){try{$('output').textContent=demos[current][4](...new FormData(form).values())}catch(e){$('output').textContent=e.message}}
+let current=0;
+function select(i){current=i;let [,title,hint,fields]=demos[i];$('h2').textContent=title;$('p').textContent=hint;$('div').replaceChildren();fields.forEach(([label,value],j)=>{let l=document.createElement('label'),el=document.createElement(i===1?'textarea':'input');l.textContent=label;el.name='field'+j;el.required=true;el.rows=5;el.value=value;l.append(el);$('div').append(l)});[...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));run()}
+demos.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);$('nav').append(b)});form.onsubmit=e=>{e.preventDefault();run()};form.oninput=run;select(0)
+</script></html>
